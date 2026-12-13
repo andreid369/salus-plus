@@ -1,0 +1,27 @@
+services:
+  salus-plus:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8085:8000"
+    environment:
+      SALUS_DEVICE_ID: ${SALUS_DEVICE_ID:-}  # optional, first start only; add more thermostats from the web UI
+      POLL_SECONDS: "120"
+      TZ: Europe/Bucharest              # your time zone (used for daily/monthly reports)
+      SALUS_USER_FILE: /run/secrets/salus_user
+      SALUS_PASS_FILE: /run/secrets/salus_pass
+      APP_PASSWORD_HASH_FILE: /run/secrets/app_password_hash
+      SECRET_KEY_FILE: /run/secrets/secret_key
+      TELEGRAM_TOKEN_FILE: /run/secrets/telegram_token   # empty file = Telegram bot off
+      # HTTPS_ONLY: "1"                     # enable when behind an HTTPS reverse proxy (Secure cookies)
+    # salus_user, salus_pass and app_password_hash are only used on first start (they create the admin and the first thermostat)
+    secrets: [salus_user, salus_pass, app_password_hash, secret_key, telegram_token]
+    volumes:
+      - ./data:/data                        # the SQLite database = your history; back it up
+
+secrets:
+  salus_user:        { file: ./secrets/salus_user }
+  salus_pass:        { file: ./secrets/salus_pass }
+  app_password_hash: { file: ./secrets/app_password_hash }
+  secret_key:        { file: ./secrets/secret_key }
+  telegram_token:    { file: ./secrets/telegram_token }   # optional: bot token from @BotFather; empty file = no bot

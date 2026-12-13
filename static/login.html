@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salus Plus – Autentificare</title>
+<style>
+  :root{--bg:#0a0f15;--card:#121921;--line:#243040;--fg:#e8edf3;--in:#1a232e}
+  @media (prefers-color-scheme:light){:root{--bg:#eef2f7;--card:#fff;--line:#e0e7f0;--fg:#14202e;--in:#f1f5f9}}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg);display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+  form{background:var(--card);border:1px solid var(--line);padding:28px;border-radius:22px;width:min(350px,90vw);display:grid;gap:14px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+  h1{margin:0 0 4px;font-size:1.4rem}h1 span{color:#ff7a3d}
+  input,button{font-size:1rem;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--in);color:inherit}
+  button{background:linear-gradient(135deg,#ff7a3d,#ff9a66);color:#fff;border:0;font-weight:600;cursor:pointer}
+  .lg{display:flex;gap:6px;justify-content:flex-end;margin-top:-6px}
+  .lg button{padding:4px 10px;font-size:.78rem;border-radius:9px;background:var(--in);color:inherit;border:1px solid var(--line);font-weight:500}
+  .lg button.sel{background:#ff7a3d;color:#fff;border-color:#ff7a3d}
+  .err{color:#ff8787;font-size:.9rem;display:none}
+</style>
+</head>
+<body>
+<form method="post" action="/login">
+  <div class="lg" id="lg"><button type="button" data-l="ro">RO</button><button type="button" data-l="en">EN</button></div>
+  <h1>Salus<span>+</span></h1>
+  <input name="email" type="email" placeholder="Email cont Salus" autocomplete="username" required>
+  <input name="password" type="password" placeholder="Parolă" autocomplete="current-password" required>
+  <div class="err" id="err">Date incorecte.</div>
+  <button>Intră</button>
+</form>
+<script>
+var E=document.getElementById('err');if(location.search.includes('err'))E.style.display='block';if(location.search.includes('err=2'))E.textContent='Prea multe încercări. Încearcă peste câteva minute.';
+var L=/^ro\b/i.test(navigator.language||'')?'ro':'en';try{var v=localStorage.getItem('lang');if(v==='en'||v==='ro')L=v}catch(e){}
+document.documentElement.lang=L;
+document.querySelectorAll('#lg button').forEach(function(b){b.classList.toggle('sel',b.dataset.l===L);b.onclick=function(){try{localStorage.setItem('lang',b.dataset.l)}catch(e){}location.reload()}});
+if(L==='en'){
+  document.title='Salus Plus – Sign in';
+  document.querySelector('[name=email]').placeholder='Salus account email';
+  document.querySelector('[name=password]').placeholder='Password';
+  E.textContent=location.search.includes('err=2')?'Too many attempts. Try again in a few minutes.':'Incorrect credentials.';
+  document.querySelector('form > button').textContent='Sign in';
+}
+</script>
+</body>
+</html>

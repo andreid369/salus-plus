@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f15">
+<script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<title>Salus Plus</title>
+<style>
+  :root{color-scheme:dark;--bg:#0a0f15;--card:#121921;--card2:#1a232e;--line:#243040;--fg:#e8edf3;--mut:#8794a6;--grid:rgba(255,255,255,.07);
+    --hot:#ff7a3d;--hot2:#ff9a66;--cool:#4dabf7;--ok:#51cf66;--okbg:rgba(81,207,102,.14);--warn:#ffa94d;--warnbg:rgba(255,169,77,.15);--err:#ff8787;
+    --hero1:#1c2736;--hero2:#121921;--heroh1:#3d2314;--heroh2:#1a1a22;--shadow:0 6px 24px rgba(0,0,0,.35);--sel-fg:#06223a}
+  :root[data-theme=light]{color-scheme:light;--bg:#eef2f7;--card:#ffffff;--card2:#f1f5f9;--line:#e0e7f0;--fg:#14202e;--mut:#5f6f83;--grid:rgba(20,32,46,.08);
+    --hot:#f0560f;--hot2:#ff8a4c;--cool:#1c7ed6;--ok:#2b9a46;--okbg:rgba(43,154,70,.12);--warn:#d9730d;--warnbg:rgba(217,115,13,.12);--err:#e03131;
+    --hero1:#ffffff;--hero2:#e6f0fb;--heroh1:#fff0e3;--heroh2:#ffffff;--shadow:0 4px 18px rgba(30,50,80,.10);--sel-fg:#fff}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:12px 12px 24px;max-width:760px;margin-inline:auto;transition:background .25s,color .25s}
+  header.app{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 4px 14px}
+  header.app .iconbtn,.userbtn{flex:0 0 auto}
+  .userbtn{display:inline-flex;align-items:center;gap:5px;height:40px;padding:0 12px;border-radius:99px;font-size:1rem}
+  #acctname{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem;color:var(--mut)}
+  .thline{margin:-4px 4px 12px;font-size:.9rem;color:var(--mut)}
+  .thline b{color:var(--fg)}
+  .thline code{font-size:.8rem;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;margin-left:4px}
+  body.nothermo .thline{display:none}
+  .gaswarn{margin:-6px 4px 12px;padding:8px 12px;border-radius:12px;font-size:.85rem;cursor:pointer;background:color-mix(in srgb,var(--hot) 14%,var(--card));border:1px solid color-mix(in srgb,var(--hot) 35%,var(--line))}
+  body.nothermo .gaswarn{display:none}
+  .gstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 10px}
+  .gstat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .gstat b{display:block;font-size:1.35rem;letter-spacing:-.01em}
+  .gstat span{font-size:.75rem;color:var(--mut)}
+  .gnote{font-size:.85rem;color:var(--mut);margin:6px 0}
+  #totop{position:fixed;right:12px;bottom:84px;width:44px;height:44px;padding:0;border-radius:50%;font-size:1.3rem;z-index:8;box-shadow:var(--shadow);background:var(--card)}
+  #langsw button{padding:5px 11px;font-size:.8rem}
+  header.app b{font-size:1.15rem;letter-spacing:-.01em}
+  header.app b span{color:var(--hot)}
+  .iconbtn{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:1.1rem}
+  /* aranjarea cardurilor */
+  #cards{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  #cards>.card{margin:0;grid-column:1/-1;min-width:0}
+  @media(min-width:960px){body.wide{max-width:1040px}body.wide #cards{grid-template-columns:1fr 1fr}body.wide #cards>.card.half{grid-column:auto}}
+  .card.hid{display:none}
+  .card.min>*:not(.cardbar):not(.cardtools){display:none}
+  .cardbar{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;padding:0;font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.09em;font-weight:600;text-align:left}
+  .card.sz-s .chartbox{height:170px!important}
+  .card.sz-l .chartbox{height:380px!important}
+  .layoutbar{margin:-4px 4px 12px;padding:10px 12px;border-radius:14px;font-size:.85rem;background:color-mix(in srgb,var(--cool) 12%,var(--card));border:1px solid color-mix(in srgb,var(--cool) 40%,var(--line))}
+  .layoutbar .row2{margin:8px 0 0}
+  .cardtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-6px -6px 12px;padding:6px;border-radius:14px;background:var(--card2);border:1px dashed color-mix(in srgb,var(--cool) 50%,var(--line))}
+  .cardtools b{flex:1 1 100%;font-size:.8rem;color:var(--fg)}
+  .cardtools button{padding:5px 10px;font-size:.85rem;min-width:38px}
+  .cardtools button.on{background:color-mix(in srgb,var(--cool) 22%,var(--card2));border-color:var(--cool)}
+  .hiddenitem{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:6px 0}
+  body.gashidden .gaswarn{display:none}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow);transition:background .25s,border-color .25s}
+  #now{background:linear-gradient(145deg,var(--hero1),var(--hero2))}
+  #now.heating{background:linear-gradient(145deg,var(--heroh1),var(--heroh2));border-color:color-mix(in srgb,var(--hot) 35%,var(--line))}
+  h2{font-size:.78rem;color:var(--mut);margin:0 0 12px;text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+  .badge{padding:5px 12px;border-radius:99px;font-size:.8rem;background:var(--card2);color:var(--mut);border:1px solid var(--line);white-space:nowrap}
+  .badge.on{background:var(--warnbg);color:var(--hot2);border-color:transparent}
+  .big{font-size:4rem;font-weight:700;line-height:1;letter-spacing:-.03em}
+  .big small{font-size:1.3rem;color:var(--mut);font-weight:500;margin-left:2px}
+  #now.heating .big #temp{background:linear-gradient(90deg,var(--hot),var(--hot2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .sp{display:flex;gap:8px;margin-top:16px;align-items:stretch}
+  input[type=text],input[type=search],input:not([type]),input[type=number],input[type=email],input[type=password]{font:inherit;color:var(--fg);background:var(--card2);border:1px solid var(--line);border-radius:12px;outline:none;transition:border-color .15s,box-shadow .15s}
+  input:focus{border-color:var(--cool);box-shadow:0 0 0 3px color-mix(in srgb,var(--cool) 25%,transparent)}
+  .sp input{flex:1;min-width:0;font-size:1.7rem;text-align:center;padding:10px;font-weight:600}
+  button{font:inherit;color:var(--fg);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:transform .08s,background .15s,border-color .15s,opacity .15s}
+  button:hover{border-color:color-mix(in srgb,var(--cool) 50%,var(--line))}
+  button:active{transform:scale(.97)}
+  button:disabled{opacity:.5;cursor:default}
+  button.primary{background:linear-gradient(135deg,var(--hot),var(--hot2));border:0;color:#fff;font-weight:600;box-shadow:0 4px 14px color-mix(in srgb,var(--hot) 35%,transparent)}
+  button.primary:hover{filter:brightness(1.12) saturate(1.15);transform:translateY(-1px);box-shadow:0 8px 22px color-mix(in srgb,var(--hot) 55%,transparent),0 0 0 3px color-mix(in srgb,var(--hot) 30%,transparent)}
+  button.primary:active{transform:translateY(0) scale(.97);filter:brightness(.95)}
+  button.primary:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--cool) 60%,transparent);outline-offset:2px}
+  button.primary:disabled:hover{filter:none;transform:none;box-shadow:none}
+  button.sel{background:var(--cool);border-color:var(--cool);color:var(--sel-fg);font-weight:600}
+  .steps{display:flex;gap:6px;margin-top:8px}
+  .steps button{flex:1;padding:9px 0}
+  .msg{min-height:1.2em;font-size:.85rem;margin-top:8px;color:var(--mut)}
+  .msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+  .tabs{display:inline-flex;gap:2px;margin-bottom:12px;flex-wrap:wrap;background:var(--card2);padding:3px;border-radius:14px}
+  .tabs button{padding:6px 12px;font-size:.85rem;border:0;background:transparent;border-radius:11px}
+  .tabs button.sel{background:var(--cool)}
+  canvas{width:100%!important}
+  .chartbox{position:relative;height:260px}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  td,th{padding:8px 4px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:500}
+  .foot{color:var(--mut);font-size:.75rem;text-align:center;margin:14px 0 18px}
+  .switch{display:flex;align-items:center;gap:10px;font-size:.9rem;cursor:pointer}
+  input[type=checkbox]#mode{appearance:none;-webkit-appearance:none;width:46px!important;height:26px!important;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;flex:0 0 auto;border:0;margin:0}
+  input[type=checkbox]#mode::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+  input[type=checkbox]#mode:checked{background:var(--hot)}
+  input[type=checkbox]#mode:checked::after{transform:translateX(20px)}
+  .seg{display:inline-flex;gap:2px;align-items:center;margin-top:14px;background:var(--card2);padding:3px;border-radius:14px}
+  .seg button{flex:0 0 auto;padding:7px 18px;font-size:.9rem;border:0;background:transparent;border-radius:11px}
+  .seg button.sel{background:var(--cool)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{padding:5px 11px;border-radius:99px;font-size:.8rem;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
+  .chip.ok{background:var(--okbg);color:var(--ok);border-color:transparent}.chip.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}
+  /* prognoza: derulare orizontală modernă, fără decupări */
+  .days{display:flex;gap:10px;overflow-x:auto;padding:10px 6px 14px;margin:0 -6px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 55%,transparent) transparent}
+  .days::-webkit-scrollbar{height:6px}
+  .days::-webkit-scrollbar-track{background:transparent;margin:0 8px}
+  .days::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mut) 45%,transparent);border-radius:99px}
+  .days::-webkit-scrollbar-thumb:hover{background:var(--mut)}
+  .day{flex:0 0 78px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:10px 4px;font-size:.82rem;scroll-snap-align:start}
+  .day.today{border-color:var(--cool);box-shadow:0 0 0 2px color-mix(in srgb,var(--cool) 30%,transparent)}
+  .day .ic{font-size:1.5rem;line-height:1.5}
+  .day .hi{font-weight:700}.day .lo{color:var(--mut)}.day .rn{color:var(--cool);font-size:.72rem;min-height:1em}
+  #locres button{text-align:left}
+  #thsel{max-width:42vw;margin-left:10px;padding:6px 8px}
+  body.nothermo .card:not(#acctcard),body.nothermo #foot{display:none}
+  .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+  .row2 input:not([type=checkbox]){flex:1 1 200px;min-width:0}
+  .subh{font-weight:600;margin:16px 0 4px}
+  .tag{font-size:.7rem;padding:2px 7px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--mut);margin-left:6px}
+  .urow{padding:8px 0;border-top:1px solid var(--line)}
+  details summary{list-style:none}details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ ";color:var(--mut)}details[open] summary::before{content:"▾ "}
+  a{color:var(--cool)}
+  .strip{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--card2);margin:4px 0}
+  .strip i{display:block;height:100%}
+  .ptrow{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+  .tsel{display:inline-flex;align-items:center;gap:3px;font-weight:600}
+  .ptrow input[type=time]{font:inherit;color:var(--fg);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 8px}
+  .ptrow .tv{min-width:62px;text-align:center;font-weight:600}
+  .ptrow button{padding:6px 11px}
+  .tabs button.dirty::after{content:" •";color:var(--hot)}
+  .ctlrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 12px;font-size:.85rem;color:var(--mut)}
+  .ctlrow label{display:flex;align-items:center;gap:6px}
+  select,input[type=date]{font:inherit;font-size:.85rem;color:var(--fg);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 8px;outline:none}
+  .daynav{display:inline-flex;align-items:center;gap:8px;color:var(--fg)}
+  .daynav button{padding:4px 10px}
+  .custom{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .tabs{display:flex;flex-wrap:wrap;max-width:100%}
+</style>
+</head>
+<body>
+<header class="app"><b>Salus<span>+</span></b><select id="thsel" hidden aria-label="Termostat"></select><span class="seg" id="langsw" style="margin:0 8px 0 auto"><button data-l="ro">RO</button><button data-l="en">EN</button></span><button class="iconbtn" id="layoutbtn" title="Aranjează cardurile" aria-label="Aranjează cardurile">✎</button><button class="iconbtn" id="theme" title="Mod zi / noapte" aria-label="Schimbă tema">🌙</button><button id="acctbtn" class="userbtn" title="Cont și termostate" aria-label="Cont și termostate">⚙<span id="acctname"></span></button><form method="post" action="/logout" style="margin:0"><button class="iconbtn" title="Ieșire" aria-label="Ieșire">⏻</button></form></header>
+
+<div class="thline" id="thline" hidden></div>
+
+<div class="layoutbar" id="layoutbar" hidden>
+  <div>Aranjare: mută cardurile cu ▲ ▼, ascunde-le sau minimizează-le.</div>
+  <div class="row2"><button id="layreset">Resetează aranjarea</button><button class="primary" id="laydone">Gata</button></div>
+</div>
+
+<div class="gaswarn" id="gaswarn" hidden></div>
+
+<div id="cards">
+<div class="card" id="now">
+  <div class="top">
+    <h2 style="margin:0">Acum <span id="clock" style="display:block;font-weight:500;font-size:.95rem;color:var(--fg);margin-top:4px;text-transform:none;letter-spacing:0;white-space:nowrap"></span></h2>
+    <span class="badge" id="heat">–</span>
+  </div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="big"><span id="temp">--</span><small>°C</small></div>
+    <div style="text-align:right;color:var(--mut)">
+      Setat: <b id="spnow" style="color:var(--fg)">--</b> °C<br>
+      <label class="switch" style="justify-content:flex-end;margin-top:6px">
+        <span id="modelabel">Mod iarnă</span> <input type="checkbox" id="mode" style="width:20px;height:20px">
+      </label>
+    </div>
+  </div>
+
+  <div class="seg" id="seg">
+    <button data-m="auto">Program</button><button data-m="manual">Manual</button>
+    <span class="badge" id="hold" style="display:none">menținere temporară</span>
+  </div>
+
+  <div class="sp">
+    <button id="m1" aria-label="scade 0.1">−</button>
+    <input id="spin" type="number" inputmode="decimal" step="0.1" min="5" max="34.5" placeholder="22.5">
+    <button id="p1" aria-label="crește 0.1">+</button>
+  </div>
+  <div class="steps">
+    <button data-d="-1">−1</button><button data-d="-0.5">−0.5</button>
+    <button data-d="0.5">+0.5</button><button data-d="1">+1</button>
+  </div>
+  <button class="primary" id="apply" style="width:100%;margin-top:10px">Setează temperatura</button>
+  <div class="msg" id="msg"></div>
+</div>
+
+<div class="card" id="boostcard">
+  <h2>Boost</h2>
+  <div id="boostoff">
+    <div style="color:var(--mut);font-size:.88rem;margin-bottom:8px">Pornește încălzirea pentru câteva ore, apoi revine singur la program.</div>
+    <div class="steps" style="margin:0"><button data-h="1">1 oră</button><button data-h="2">2 ore</button><button data-h="3">3 ore</button></div>
+  </div>
+  <div id="booston" style="display:none">
+    <span class="badge on" id="boostleft"></span>
+    <button id="boostcancel" style="margin-left:8px">Anulează boost</button>
+  </div>
+</div>
+
+<div class="card" id="schedcard">
+  <details id="schedet"><summary style="cursor:pointer;color:var(--mut)">Program orar<span id="schedtag" class="tag"></span></summary>
+  <div style="margin-top:12px">
+  <div class="tabs" id="dtabs"></div>
+  <div class="strip" id="strip"></div>
+  <div class="msg" id="schedinfo" style="margin:6px 0 10px"></div>
+  <div id="pts"></div>
+  <div class="row" style="margin-top:8px"><button id="addpt">+ Adaugă punct</button></div>
+  <div class="row copyrow" style="margin-top:12px"><span style="color:var(--mut);font-size:.85rem">Copiază ziua în:</span>
+    <button data-c="wd">Lu–Vi</button><button data-c="we">Sâ–Du</button><button data-c="all">Toate</button></div>
+  <div class="row" style="margin-top:14px"><button class="primary" id="schedsave" style="flex:1">Salvează programul</button><button id="schedreload">Reîncarcă</button></div>
+  <div class="msg" id="schedmsg"></div>
+  <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--mut)">Copii de siguranță</summary>
+    <div class="row" style="margin-top:8px"><button id="restbk">Înainte de ultima salvare</button><button id="restorig">Programul original</button></div>
+    <div class="msg" id="bkinfo"></div></details>
+  <div style="color:var(--mut);font-size:.78rem;margin-top:8px">Fiecare punct este un moment de comutare: de la ora aleasă, termostatul ține temperatura respectivă până la următorul punct. Înainte de primul punct rămâne temperatura ultimului punct din ziua precedentă. Până la 6 puncte pe zi, în pași de 0,5 °C. Aplicația scrie doar dacă a înțeles exact formatul programului tău și își face o copie înainte.</div>
+  </details>
+</div>
+
+<div class="card" id="setcard">
+  <h2>Setări și stare</h2>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <div>Calibrare temperatură<br><small style="color:var(--mut)">se adaugă la temperatura măsurată</small></div>
+    <div class="row" style="flex-wrap:nowrap"><button id="offm">−</button><b id="offval" style="min-width:64px;text-align:center">–</b><button id="offp">+</button></div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <div>Histerezis (precizie comutare)<br><small style="color:var(--mut)">cu cât variază temperatura înainte să pornească/oprească centrala</small></div>
+    <select id="diffsel" disabled><option>–</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <button id="wake" style="width:100%;margin-top:12px">Trezește termostatul acum</button>
+  <div id="wakeres" style="margin-top:8px;font-size:.9rem"></div>
+  <div class="msg" id="msg2" style="color:var(--mut)">Citirile vin din cloud și nu consumă baterie. „Trezește” cere o raportare imediată și consumă baterie, deci folosește-l rar.</div>
+</div>
+
+<div class="card" id="wcard">
+  <div class="top">
+    <h2 style="margin:0">Meteo exterior</h2>
+    <button id="locbtn" style="padding:4px 10px;font-size:.8rem">Schimbă locația</button>
+  </div>
+  <div id="locname" style="color:var(--mut);margin-bottom:8px">–</div>
+  <div id="locsearch" style="display:none;margin-bottom:10px">
+    <input id="locq" placeholder="Caută oraș (ex. Cluj-Napoca)" autocomplete="off"
+      style="width:100%;font-size:1rem;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)">
+    <div id="locstat" class="msg" style="margin:6px 0 0"></div>
+    <div id="locres" style="margin-top:6px;display:grid;gap:4px"></div>
+  </div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="big" style="font-size:2.6rem"><span id="otemp">--</span><small>°C</small></div>
+    <div style="text-align:right;color:var(--mut)" id="odesc">–</div>
+  </div>
+  <div class="days" id="days"></div>
+  <div class="msg" id="wmsg"></div>
+  <div style="color:var(--mut);font-size:.72rem;margin-top:6px">Date meteo: <a href="https://open-meteo.com/" style="color:var(--mut)">Open-Meteo.com</a> (CC BY 4.0)</div>
+</div>
+
+<div class="card" id="c_temp">
+  <h2>Temperatura și funcționarea centralei</h2>
+  <div id="ctlA"></div>
+  <div class="chartbox"><canvas id="chT"></canvas></div>
+  <div class="msg" id="sumA"></div><div class="msg" id="msgA"></div>
+</div>
+
+<div class="card" id="c_run">
+  <h2>Timp de funcționare centrală</h2>
+  <div id="ctlB"></div>
+  <div class="chartbox" style="height:220px"><canvas id="chR"></canvas></div>
+  <div class="msg" id="sumB"></div><div class="msg" id="msgB"></div>
+</div>
+
+<div class="card" id="c_cmp">
+  <h2>Interior vs exterior</h2>
+  <div id="ctlC"></div>
+  <div class="chartbox"><canvas id="chC"></canvas></div>
+  <div class="msg" id="msgC"></div>
+</div>
+
+<div class="card" id="c_dep">
+  <h2>Funcționare centrală vs temperatura exterioară</h2>
+  <div id="ctlD"></div>
+  <div class="chartbox"><canvas id="chD"></canvas></div>
+  <div class="msg" id="msgD"></div>
+  <div style="color:var(--mut);font-size:.78rem;margin-top:6px">Barele = timpul de funcționare a centralei; linia = temperatura medie exterioară pe aceeași perioadă. Pe o iarnă normală, perioadele mai reci au bare mai înalte. Istoricul exterior vine de la Open-Meteo.</div>
+</div>
+
+<div class="card" id="c_cyc">
+  <h2>Cicluri: pornire → oprire</h2>
+  <table><thead><tr><th>Pornire</th><th>Oprire</th><th>Durată</th></tr></thead><tbody id="cyc"></tbody></table>
+</div>
+
+<div class="card" id="gascard">
+  <h2>Consum gaz (contor)</h2>
+  <div id="gasbody"><div class="msg">Se încarcă…</div></div>
+</div>
+
+<div class="card" id="boilercard">
+  <h2>Centrală: temperaturi setate</h2>
+  <div id="boilerbody"><div class="msg">Se încarcă…</div></div>
+</div>
+
+<div class="card" id="diagcard">
+  <details id="diag"><summary style="cursor:pointer;color:var(--mut)">Date brute de la termostat (diagnostic)</summary>
+    <pre id="diagout" style="white-space:pre-wrap;font-size:.75rem;color:var(--mut);margin:10px 0 0">Se încarcă…</pre>
+  </details>
+</div>
+
+<div class="card" id="acctcard">
+  <details id="acct"><summary style="cursor:pointer;color:var(--mut)">Cont și termostate</summary>
+    <div id="acctbody" style="margin-top:12px"></div>
+  </details>
+</div>
+
+<div class="card" id="tgcard">
+  <details id="tg"><summary style="cursor:pointer;color:var(--mut)">Telegram</summary>
+    <div id="tgbody" style="margin-top:12px"></div>
+  </details>
+</div>
+
+</div>
+
+<div class="card" id="hiddenlist" hidden><h2>Ascunse</h2><div id="hiddenitems"></div></div>
+
+<div class="foot" id="foot"></div>
+<div id="toast" style="position:fixed;left:12px;right:12px;bottom:12px;max-width:696px;margin:auto;padding:12px 14px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);display:none;z-index:9"></div>
+<button id="totop" hidden title="Sus" aria-label="Sus">↑</button>
+
+<script src="/chart.umd.js?v=__BUILD__"></script>
+<script src="/i18n.js?v=__BUILD__"></script>
+<script src="/app.js?v=__BUILD__"></script>
+</body>
+</html>
