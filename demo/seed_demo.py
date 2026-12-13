@@ -133,8 +133,7 @@ def seed_boiler(cx, th):
 
 def main(path):
     rnd = random.Random()          # intentionally unseeded: every demo run gets different data
-    cx = sqlite3.connect(path, timeout=30)
-    cx.execute("PRAGMA journal_mode=WAL")
+    cx = sqlite3.connect(path, timeout=60)
     th = wait_for_thermostat(cx)
     cx.execute("DELETE FROM cycles WHERE th_id=?", (th,))
     seed_heating(cx, th, rnd)
